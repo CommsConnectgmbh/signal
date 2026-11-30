@@ -14,6 +14,12 @@ const supabase = (() => {
     return "";
   }
 })();
+// Fail-closed: Ohne gueltige Supabase-URL fehlte der Host in connect-src und
+// Login/Portal waeren blockiert. Ein Produktions-Build bricht dann ab, die
+// laufende Produktion bleibt unveraendert.
+if (process.env.VERCEL_ENV === "production" && !supabase) {
+  throw new Error("NEXT_PUBLIC_SUPABASE_URL fehlt oder ist keine https-URL: CSP ohne Supabase-Host, Build abgebrochen.");
+}
 
 const GOOGLE_IMG =
   "https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com https://www.google.de https://www.googleadservices.com";
