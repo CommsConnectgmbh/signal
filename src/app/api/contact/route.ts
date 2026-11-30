@@ -103,13 +103,15 @@ async function imCrmErfassen(daten: {
       return { ok: false, text: `FEHLGESCHLAGEN (Suche): ${suchFehler.message}` };
     }
 
-    if (bekannt?.account_id) {
+    // Jeder vorhandene Kontakt mit dieser Adresse zaehlt als bekannt, auch einer
+    // ohne Account (z. B. aus dem HubSpot-Abgleich): dann ebenfalls nur eine Aufgabe.
+    if (bekannt) {
       const { error: aufgabeFehler } = await crm.from("reminders").insert({
         account_id: null,
         due_at: new Date().toISOString(),
         title: "Webanfrage smart-signals.de von bekannter Adresse (ungeprüft, nicht zugeordnet)",
         body:
-          `Die E-Mail-Adresse ist bereits bei einem Account hinterlegt (${bekannt.account_name_cache || "ohne Namen"}). ` +
+          `Die E-Mail-Adresse ist bereits als Kontakt hinterlegt (${bekannt.account_name_cache || (bekannt.account_id ? "Account ohne Namen" : "ohne Account")}). ` +
           `Das Formular ist nicht angemeldet: Absender und Angaben sind ungeprüft, deshalb wurde nichts an den Account gehängt.\n\n${angaben}`,
         source: "manual",
         priority: "high",

@@ -173,6 +173,12 @@ describe("CRM: nie an bestehende Accounts schreiben", () => {
     expect(crmAufrufe.some((a) => a.art === "update")).toBe(false);
   });
 
+  it("bekannter Kontakt OHNE Account: ebenfalls nur Aufgabe, kein neuer Account", async () => {
+    bekannterKontakt = { account_id: null as unknown as string, account_name_cache: "" };
+    await POST(anfrage({ firmenname: "Fremd", email: "kontakt@ohne-account.de", _t: 5000 }));
+    expect(crmAufrufe.filter((a) => a.art === "insert").map((a) => a.tabelle)).toEqual(["reminders"]);
+  });
+
   it("neue Adresse: neuer Account mit Kontakt und Notiz (wie bisher)", async () => {
     await POST(anfrage({ firmenname: "Neu GmbH", email: "neu@example.org", _t: 5000 }));
     expect(crmAufrufe.filter((a) => a.art === "insert").map((a) => a.tabelle)).toEqual([
