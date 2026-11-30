@@ -16,10 +16,11 @@
 -- HMAC-SHA-256 mit einem zufaelligen, nur in der Datenbank liegenden Pfeffer
 -- in die Tabelle. Eintraege aelter als zwei Tage loescht jeder Aufruf.
 --
--- Grenzen je Formular (scope):
---   global: 100 pro Stunde (Deckel gegen verteilte Angriffe)
---   IP:      20 pro Stunde
---   E-Mail:   3 pro Stunde und 10 pro Tag (Plus-Adressen zaehlen zur Grundadresse)
+-- Grenzen:
+--   global: 100 pro Stunde je Formular (scope), Deckel gegen verteilte Angriffe
+--   IP:      20 pro Stunde, ueber alle Formulare zusammen
+--   E-Mail:   3 pro Stunde und 10 pro Tag, ueber alle Formulare zusammen
+--             (Plus-Adressen und Gross-/Kleinschreibung zaehlen zur Grundadresse)
 -- Gezaehlt wird nur ein zugelassener Aufruf; abgewiesene Versuche verlaengern
 -- keine Sperre.
 
@@ -39,7 +40,7 @@ create table web_form.hits (
   key_hash text not null check (key_hash ~ '^([0-9a-f]{64}|\*)$'),
   hit_at timestamptz not null default now()
 );
-create index web_form_hits_lookup on web_form.hits (scope, kind, key_hash, hit_at);
+create index web_form_hits_lookup on web_form.hits (kind, key_hash, hit_at);
 create index web_form_hits_alter on web_form.hits (hit_at);
 
 alter table web_form.config enable row level security;
@@ -80,8 +81,8 @@ begin
   v_norm := regexp_replace(lower(btrim(coalesce(p_email, ''))), '\+[^@]*@', '@');
   v_mail := encode(extensions.hmac(convert_to('mail:' || v_norm, 'UTF8'), v_pepper, 'sha256'), 'hex');
 
-  -- Ein Formular nach dem anderen: Zaehlen und Eintragen ohne Wettlauf.
-  perform pg_advisory_xact_lock(hashtext('web_form.hit:' || p_scope));
+  -- Ein Aufruf nach dem anderen (alle Formulare): Zaehlen und Eintragen ohne Wettlauf.
+  perform pg_advisory_xact_lock(hashtext('web_form.hit'));
 
   delete from web_form.hits h where h.hit_at < now() - interval '2 days';
 
@@ -90,18 +91,18 @@ begin
     return 'global';
   end if;
   if (select count(*) from web_form.hits h
-       where h.scope = p_scope and h.kind = 'ip' and h.key_hash = v_ip
+       where h.kind = 'ip' and h.key_hash = v_ip
          and h.hit_at > now() - interval '1 hour') >= 20 then
     return 'ip';
   end if;
   if v_norm <> '' then
     if (select count(*) from web_form.hits h
-         where h.scope = p_scope and h.kind = 'email' and h.key_hash = v_mail
+         where h.kind = 'email' and h.key_hash = v_mail
            and h.hit_at > now() - interval '1 hour') >= 3 then
       return 'email_hour';
     end if;
     if (select count(*) from web_form.hits h
-         where h.scope = p_scope and h.kind = 'email' and h.key_hash = v_mail
+         where h.kind = 'email' and h.key_hash = v_mail
            and h.hit_at > now() - interval '1 day') >= 10 then
       return 'email_day';
     end if;
