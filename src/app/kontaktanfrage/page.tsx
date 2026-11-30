@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { kontaktProduktOptionen } from "@/lib/produkte";
@@ -20,6 +20,11 @@ export default function KontaktanfragePage() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Mindestzeit gegen Bots: das Formular schickt mit, wie lange es schon angezeigt wird.
+  const angezeigtAb = useRef<number | null>(null);
+  useEffect(() => {
+    angezeigtAb.current = Date.now();
+  }, []);
 
   function handleChange(
     e: React.ChangeEvent<
@@ -38,7 +43,11 @@ export default function KontaktanfragePage() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, _honey: honey }),
+        body: JSON.stringify({
+          ...form,
+          _honey: honey,
+          _t: angezeigtAb.current === null ? 0 : Date.now() - angezeigtAb.current,
+        }),
       });
       if (!res.ok) throw new Error("request failed");
       setSubmitted(true);

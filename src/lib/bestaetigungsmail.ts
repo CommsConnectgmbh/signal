@@ -15,27 +15,7 @@ const GRUEN = "#36813D";
 const TEXT = "#0F172A";
 const GRAU = "#475569";
 const HELLGRAU = "#94A3B8";
-const FLAECHE = "#F8FAFC";
 const GRUEN_SOFT = "#ECF5ED";
-
-const escapeHtml = (s: string) =>
-  s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-
-/** Zeile im Angaben-Block. */
-const angabe = (label: string, value: string) =>
-  value
-    ? `<tr>
-         <td style="padding:9px 14px;color:${HELLGRAU};font-size:13px;width:110px;vertical-align:top;">${label}</td>
-         <td style="padding:9px 14px;color:${TEXT};font-size:14px;line-height:1.5;white-space:pre-wrap;">${escapeHtml(
-           value
-         )}</td>
-       </tr>`
-    : "";
 
 /** Nummerierter Schritt im "So geht es weiter"-Block. */
 const schritt = (nr: number, titel: string, text: string) => `
@@ -49,45 +29,20 @@ const schritt = (nr: number, titel: string, text: string) => `
     </td>
   </tr>`;
 
-export type BestaetigungsDaten = {
-  /** Radio "Herr"/"Frau" auf /kontaktanfrage, dort ohne Namensfeld. */
-  anrede: string;
-  vorname: string;
-  nachname: string;
-  firmenname: string;
-  email: string;
-  telefon: string;
-  produkt: string;
-  beschreibung: string;
-};
-
 export type Bestaetigung = { subject: string; html: string; text: string };
 
 /**
  * Die Partneranmeldung duzt (wie das Formular auf der Startseite), die
  * Kontaktanfrage siezt (wie die Seite /kontaktanfrage).
+ *
+ * Seit der Sicherheitswelle 6 (30.11.2026) nimmt die Funktion keine
+ * Formularwerte mehr entgegen: kein Name, keine Nachricht, kein Produkt.
+ * Wer eine fremde Adresse eintraegt, kann dem Empfaenger damit keinen
+ * eigenen Text unterschieben.
  */
-export function bestaetigungsmail(d: BestaetigungsDaten): Bestaetigung {
-  const istPartner = d.produkt === "Partnerprogramm";
-
-  // Nur echte Namensteile, nie die Anrede allein: /kontaktanfrage schickt
-  // "Herr" ohne Namen, daraus darf kein "Guten Tag Herr," werden.
-  const personName = [d.vorname, d.nachname].filter(Boolean).join(" ").trim();
-  const gruss = istPartner
-    ? `Hallo${d.vorname ? " " + escapeHtml(d.vorname) : ""},`
-    : d.nachname
-      ? `Guten Tag ${escapeHtml([d.anrede, d.nachname].filter(Boolean).join(" "))},`
-      : "Guten Tag,";
-
-  const angabenBlock = `
-    <table cellpadding="0" cellspacing="0" role="presentation" style="width:100%;border-collapse:separate;background:${FLAECHE};border-radius:14px;margin-top:28px;">
-      ${angabe("Name", personName)}
-      ${angabe("Firma", d.firmenname)}
-      ${angabe("E-Mail", d.email)}
-      ${angabe("Telefon", d.telefon)}
-      ${istPartner ? "" : angabe("Produkt", d.produkt)}
-      ${angabe(istPartner ? "Kundenkreis" : "Nachricht", d.beschreibung)}
-    </table>`;
+export function bestaetigungsmail(art: "partner" | "kontakt"): Bestaetigung {
+  const istPartner = art === "partner";
+  const gruss = istPartner ? "Hallo," : "Guten Tag,";
 
   const rahmen = (inhalt: string) => `
   <div style="background:#ffffff;padding:8px;">
@@ -130,8 +85,6 @@ export function bestaetigungsmail(d: BestaetigungsDaten): Bestaetigung {
         einlässt, steht hier der ganze Ablauf, bevor du irgendetwas
         unterschreibst.
       </p>
-
-      ${angabenBlock}
 
       <p style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:${BLAU};font-weight:700;margin:36px 0 22px;">
         So geht es weiter
@@ -176,17 +129,10 @@ export function bestaetigungsmail(d: BestaetigungsDaten): Bestaetigung {
     `);
 
     const text = [
-      `Hallo${d.vorname ? " " + d.vorname : ""},`,
+      "Hallo,",
       "",
       "danke, dass du unsere Software empfehlen willst. Wir bauen acht Apps und schreiben jede Zeile davon selbst.",
       "Damit du weisst, worauf du dich einlaesst, steht hier der ganze Ablauf, bevor du irgendetwas unterschreibst.",
-      "",
-      "DEINE ANGABEN",
-      personName ? `Name: ${personName}` : null,
-      `Firma: ${d.firmenname}`,
-      `E-Mail: ${d.email}`,
-      d.telefon ? `Telefon: ${d.telefon}` : null,
-      d.beschreibung ? `Kundenkreis: ${d.beschreibung}` : null,
       "",
       "SO GEHT ES WEITER",
       "1. Wir schauen uns deine Anmeldung an. Innerhalb von zwei Werktagen bekommst du eine persoenliche Antwort, kein Automatismus.",
@@ -221,29 +167,17 @@ export function bestaetigungsmail(d: BestaetigungsDaten): Bestaetigung {
     <h1 style="font-size:27px;line-height:1.2;margin:12px 0 0;font-weight:700;">Ihre Anfrage ist angekommen.</h1>
     <p style="font-size:15px;line-height:1.65;color:${GRAU};margin:16px 0 0;">
       ${gruss}<br><br>
-      danke für Ihre Nachricht${d.produkt ? ` zu ${escapeHtml(d.produkt)}` : ""}.
-      Wir melden uns innerhalb von zwei Werktagen persönlich bei Ihnen. Damit
-      Sie es schwarz auf weiß haben, steht hier noch einmal, was bei uns
-      angekommen ist.
+      danke für Ihre Nachricht.
+      Wir melden uns innerhalb von zwei Werktagen persönlich bei Ihnen.
     </p>
-
-    ${angabenBlock}
     ${fuss(false)}
   `);
 
   const text = [
-    d.nachname ? `Guten Tag ${[d.anrede, d.nachname].filter(Boolean).join(" ")},` : "Guten Tag,",
+    "Guten Tag,",
     "",
-    `danke fuer Ihre Nachricht${d.produkt ? ` zu ${d.produkt}` : ""}.`,
+    "danke fuer Ihre Nachricht.",
     "Wir melden uns innerhalb von zwei Werktagen persoenlich bei Ihnen.",
-    "",
-    "IHRE ANGABEN",
-    personName ? `Name: ${personName}` : null,
-    `Firma: ${d.firmenname}`,
-    `E-Mail: ${d.email}`,
-    d.telefon ? `Telefon: ${d.telefon}` : null,
-    d.produkt ? `Produkt: ${d.produkt}` : null,
-    d.beschreibung ? `Nachricht: ${d.beschreibung}` : null,
     "",
     "Wenn Sie etwas ergaenzen moechten, antworten Sie einfach auf diese Mail.",
     "Alle Produkte: https://smart-signals.de/produkte",

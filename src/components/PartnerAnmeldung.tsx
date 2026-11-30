@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { trackFormular } from "@/lib/consent/tags";
 
@@ -10,6 +10,11 @@ export default function PartnerAnmeldung() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Mindestzeit gegen Bots: das Formular schickt mit, wie lange es schon angezeigt wird.
+  const angezeigtAb = useRef<number | null>(null);
+  useEffect(() => {
+    angezeigtAb.current = Date.now();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,6 +33,7 @@ export default function PartnerAnmeldung() {
       mitarbeiteranzahl: "",
       beschreibung: fd.get("beschreibung"),
       _honey: fd.get("_honey"),
+      _t: angezeigtAb.current === null ? 0 : Date.now() - angezeigtAb.current,
     };
     try {
       const res = await fetch("/api/contact", {
