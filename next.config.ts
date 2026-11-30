@@ -19,11 +19,11 @@ const GOOGLE_IMG =
   "https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com https://www.google.de https://www.googleadservices.com";
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://connect.facebook.net https://snap.licdn.com https://googleads.g.doubleclick.net https://www.googleadservices.com",
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://connect.facebook.net https://snap.licdn.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com",
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${GOOGLE_IMG} https://www.facebook.com https://px.ads.linkedin.com`,
+  `img-src 'self' data: blob: ${GOOGLE_IMG} https://www.facebook.com https://*.ads.linkedin.com https://pagead2.googlesyndication.com`,
   "font-src 'self' data:",
-  `connect-src 'self' ${supabase} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com https://www.google.de https://www.googleadservices.com https://pagead2.googlesyndication.com https://connect.facebook.net https://www.facebook.com https://px.ads.linkedin.com`,
+  `connect-src 'self' ${supabase} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com https://www.google.de https://www.googleadservices.com https://pagead2.googlesyndication.com https://connect.facebook.net https://www.facebook.com https://*.ads.linkedin.com`,
   "frame-src 'self' https://td.doubleclick.net https://www.googletagmanager.com https://www.facebook.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
