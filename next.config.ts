@@ -1,6 +1,60 @@
 import type { NextConfig } from "next";
 
+// Sicherheits-Header (Sicherheitswelle 5, 30.11.2026).
+// CSP: Die Seiten sind statisch (Edge-Cache, siehe proxy.ts). Nonces gingen nur
+// mit dynamischem Rendering je Anfrage; deshalb script-src 'self' 'unsafe-inline'
+// mit fester Host-Liste. Fremd-Hosts nur fuer die einwilligungspflichtigen Tags
+// aus src/lib/consent/tags.ts (laden erst nach Einwilligung) und Supabase
+// (Login/Portal).
+const supabase = (() => {
+  try {
+    const u = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
+    return u.protocol === "https:" ? `${u.origin} wss://${u.host}` : "";
+  } catch {
+    return "";
+  }
+})();
+// Fail-closed: Ohne gueltige Supabase-URL fehlte der Host in connect-src und
+// Login/Portal waeren blockiert. Ein Produktions-Build bricht dann ab, die
+// laufende Produktion bleibt unveraendert.
+if (process.env.VERCEL_ENV === "production" && !supabase) {
+  throw new Error("NEXT_PUBLIC_SUPABASE_URL fehlt oder ist keine https-URL: CSP ohne Supabase-Host, Build abgebrochen.");
+}
+
+const GOOGLE_IMG =
+  "https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com https://www.google.de https://www.googleadservices.com";
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://connect.facebook.net https://snap.licdn.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com",
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${GOOGLE_IMG} https://www.facebook.com https://*.ads.linkedin.com https://pagead2.googlesyndication.com`,
+  "font-src 'self' data:",
+  `connect-src 'self' ${supabase} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google.com https://www.google.de https://www.googleadservices.com https://pagead2.googlesyndication.com https://connect.facebook.net https://www.facebook.com https://*.ads.linkedin.com`,
+  "frame-src 'self' https://td.doubleclick.net https://www.googletagmanager.com https://www.facebook.com",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "upgrade-insecure-requests",
+]
+  .join("; ")
+  .replace(/\s+/g, " ");
+
+const SECURITY_HEADERS = [
+  { key: "Content-Security-Policy", value: CSP },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/(.*)", headers: SECURITY_HEADERS }];
+  },
   async redirects() {
     return [
       // Markenkonflikt aufgelöst: "5G Koffer" wird von Case Connect geführt.
