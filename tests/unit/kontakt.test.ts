@@ -18,6 +18,12 @@ vi.mock("@/lib/analytics/web-hit", async (orig) => {
   return { ...mod, sendWebHit: async (hit: unknown) => void sent.push(hit) };
 });
 
+// Drossel abgeklemmt (eigene Tests in formular-sicherheit.test.ts).
+vi.mock("@/lib/formular-drossel", async (orig) => {
+  const mod = await orig<typeof import("@/lib/formular-drossel")>();
+  return { ...mod, formularDrossel: async () => "ok" };
+});
+
 const { POST } = await import("@/app/api/contact/route");
 
 const SAFARI =
@@ -32,7 +38,7 @@ function anfrage(body: Record<string, unknown>) {
       host: "smart-signals.de",
       referer: "https://smart-signals.de/kontaktanfrage",
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ _t: 5000, ...body }),
   });
 }
 

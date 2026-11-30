@@ -6,13 +6,21 @@
 // Zwei Mails pro Anfrage:
 // 1. an das Smart-Signals-Postfach mit allen Angaben,
 // 2. eine Bestätigung an den Absender, die sagt, was als Nächstes passiert
-//    (Templates in src/lib/bestaetigungsmail.ts).
+//    (Templates in src/lib/bestaetigungsmail.ts). Sie enthält seit der
+//    Sicherheitswelle 6 keinen einzigen Wert aus dem Formular: Wer eine fremde
+//    Adresse einträgt, kann dem Empfänger damit keinen eigenen Text schicken.
+//
+// Schutz gegen Missbrauch (Sicherheitswelle 6, 30.11.2026): Honeypot,
+// Mindestzeit (_t), dauerhafte Drossel je IP, je E-Mail-Adresse und gesamt
+// (src/lib/formular-drossel.ts). Ohne erreichbare Drossel wird nichts
+// verarbeitet (503).
 
 import { after, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { bestaetigungsmail } from "@/lib/bestaetigungsmail";
 import { kontaktGesendetHit } from "@/lib/analytics/kontakt";
 import { sendWebHit } from "@/lib/analytics/web-hit";
+import { clientIp, formularDrossel, pruefeZeit, type Drossel } from "@/lib/formular-drossel";
 
 export const runtime = "nodejs";
 
@@ -29,6 +37,9 @@ const escapeHtml = (s: string) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+
+/** %, _ und \\ fuer ilike maskieren: die Eingabe wird exakt verglichen. */
+const likeMaskiert = (s: string) => s.replace(/[\\%_]/g, (z) => "\\" + z);
 
 type CrmErgebnis = { ok: boolean; text: string };
 
@@ -76,59 +87,74 @@ async function imCrmErfassen(daten: {
     const { createClient } = await import("@supabase/supabase-js");
     const crm = createClient(url, key, { auth: { persistSession: false } });
 
-    // Meldet sich jemand ein zweites Mal, gehoert das an den bestehenden
-    // Account. Sonst steht dieselbe Person mehrfach in der Liste und die
-    // Historie verteilt sich auf zwei Datensaetze.
-    const { data: bekannt } = await crm
+    // Meldet sich eine schon bekannte Adresse, wird NICHTS an den bestehenden
+    // Account gehaengt: das Formular ist nicht angemeldet, jeder kann jede
+    // Adresse eintragen. Stattdessen entsteht eine offene Aufgabe ohne
+    // Account-Zuordnung, die Rainer sieht und von Hand zuordnet.
+    // Gesucht wird exakt (ohne Gross-/Kleinschreibung); %, _ und \ aus der
+    // Eingabe sind maskiert und wirken nicht als Platzhalter.
+    const { data: bekannt, error: suchFehler } = await crm
       .from("account_contacts")
       .select("account_id, account_name_cache")
-      .ilike("email", daten.email)
+      .ilike("email", likeMaskiert(daten.email))
       .limit(1)
       .maybeSingle();
-
-    let accountId: string;
-    let hinweis: string;
+    if (suchFehler) {
+      return { ok: false, text: `FEHLGESCHLAGEN (Suche): ${suchFehler.message}` };
+    }
 
     if (bekannt?.account_id) {
-      accountId = bekannt.account_id;
-      hinweis = `an bestehenden Account angehängt (${bekannt.account_name_cache || "ohne Namen"})`;
-    } else {
-      const { data: account, error: accountFehler } = await crm
-        .from("accounts")
-        .insert({
-          firma_input: daten.firmenname,
-          telefon: daten.telefon || null,
-          ist_partner: true,
-          // Trennt die Programm-Anmeldungen von den Channel-Partnern
-          // (Carrier, Distributoren). Der Wertebereich ist per CHECK auf
-          // 'channel' und 'smart_signals' begrenzt.
-          partner_source: "smart_signals",
-          status: "neu",
-          trigger_event: "Smart Signals Partneranmeldung",
-          notes: `Anmeldung über smart-signals.de\n\n${angaben}`,
-        })
-        .select("id")
-        .single();
-
-      if (accountFehler || !account) {
-        return { ok: false, text: `FEHLGESCHLAGEN: ${accountFehler?.message || "kein Account zurückgegeben"}` };
-      }
-
-      accountId = account.id;
-      hinweis = "neu angelegt";
-
-      const { error: kontaktFehler } = await crm.from("account_contacts").insert({
-        account_id: accountId,
-        account_name_cache: daten.firmenname,
-        full_name: daten.name || daten.email,
-        email: daten.email,
-        phone: daten.telefon || null,
-        source: "smart-signals.de",
-        is_primary: true,
+      const { error: aufgabeFehler } = await crm.from("reminders").insert({
+        account_id: null,
+        due_at: new Date().toISOString(),
+        title: "Webanfrage smart-signals.de von bekannter Adresse (ungeprüft, nicht zugeordnet)",
+        body:
+          `Die E-Mail-Adresse ist bereits bei einem Account hinterlegt (${bekannt.account_name_cache || "ohne Namen"}). ` +
+          `Das Formular ist nicht angemeldet: Absender und Angaben sind ungeprüft, deshalb wurde nichts an den Account gehängt.\n\n${angaben}`,
+        source: "manual",
+        priority: "high",
+        category: "sales",
       });
-      if (kontaktFehler) {
-        return { ok: false, text: `Account angelegt, Kontakt FEHLGESCHLAGEN: ${kontaktFehler.message}` };
+      if (aufgabeFehler) {
+        return { ok: false, text: `bekannte Adresse, Aufgabe FEHLGESCHLAGEN: ${aufgabeFehler.message}` };
       }
+      return { ok: true, text: "bekannte Adresse: offene Aufgabe angelegt, nichts an den Account gehängt" };
+    }
+
+    const { data: account, error: accountFehler } = await crm
+      .from("accounts")
+      .insert({
+        firma_input: daten.firmenname,
+        telefon: daten.telefon || null,
+        ist_partner: true,
+        // Trennt die Programm-Anmeldungen von den Channel-Partnern
+        // (Carrier, Distributoren). Der Wertebereich ist per CHECK auf
+        // 'channel' und 'smart_signals' begrenzt.
+        partner_source: "smart_signals",
+        status: "neu",
+        trigger_event: "Smart Signals Partneranmeldung",
+        notes: `Anmeldung über smart-signals.de\n\n${angaben}`,
+      })
+      .select("id")
+      .single();
+
+    if (accountFehler || !account) {
+      return { ok: false, text: `FEHLGESCHLAGEN: ${accountFehler?.message || "kein Account zurückgegeben"}` };
+    }
+
+    const accountId: string = account.id;
+
+    const { error: kontaktFehler } = await crm.from("account_contacts").insert({
+      account_id: accountId,
+      account_name_cache: daten.firmenname,
+      full_name: daten.name || daten.email,
+      email: daten.email,
+      phone: daten.telefon || null,
+      source: "smart-signals.de",
+      is_primary: true,
+    });
+    if (kontaktFehler) {
+      return { ok: false, text: `Account angelegt, Kontakt FEHLGESCHLAGEN: ${kontaktFehler.message}` };
     }
 
     const { error: notizFehler } = await crm.from("account_activities").insert({
@@ -138,10 +164,10 @@ async function imCrmErfassen(daten: {
       body: angaben,
     });
     if (notizFehler) {
-      return { ok: false, text: `Account ${hinweis}, Notiz FEHLGESCHLAGEN: ${notizFehler.message}` };
+      return { ok: false, text: `Account neu angelegt, Notiz FEHLGESCHLAGEN: ${notizFehler.message}` };
     }
 
-    return { ok: true, text: hinweis };
+    return { ok: true, text: "neu angelegt" };
   } catch (e) {
     return { ok: false, text: `FEHLGESCHLAGEN: ${e instanceof Error ? e.message : String(e)}` };
   }
@@ -167,11 +193,20 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 204 });
   }
 
+  // Mindestzeit: unter 3 s nach dem Anzeigen abgeschickt oder ohne _t (Aufruf
+  // nicht vom aktuellen Formular, Seite veraltet) wird abgelehnt. Bewusst
+  // kein stilles Erfolg-Signal: ein Mensch sieht die Fehlermeldung und
+  // schickt einfach noch einmal ab.
+  const zeit = pruefeZeit(body._t);
+  if (zeit !== "ok") {
+    return NextResponse.json({ error: zeit === "zu_schnell" ? "too fast" : "reload" }, { status: 400 });
+  }
+
   const anrede = sanitize(body.anrede);
   const vorname = sanitize(body.vorname);
   const nachname = sanitize(body.nachname);
   const firmenname = sanitize(body.firmenname);
-  const email = sanitize(body.email);
+  const email = sanitize(body.email).slice(0, 254);
   const telefon = sanitize(body.telefon);
   const produkt = sanitize(body.produkt);
   const mitarbeiteranzahl = sanitize(body.mitarbeiteranzahl);
@@ -179,7 +214,7 @@ export async function POST(req: Request) {
 
   const errors: string[] = [];
   if (!firmenname) errors.push("firmenname");
-  if (!email || !/.+@.+\..+/.test(email)) errors.push("email");
+  if (!email || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) errors.push("email");
   if (errors.length) {
     return NextResponse.json(
       { error: "invalid", fields: errors },
@@ -192,6 +227,21 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { error: "not configured" },
       { status: 503 }
+    );
+  }
+
+  // Dauerhafte Drossel vor jeder Wirkung (CRM, Mails). Fehler = 503, nichts passiert.
+  let gedrosselt: Awaited<ReturnType<Drossel>>;
+  try {
+    gedrosselt = await formularDrossel("smart-signals-kontakt", clientIp((n) => req.headers.get(n)), email);
+  } catch {
+    console.error("kontakt: Drossel nicht erreichbar");
+    return NextResponse.json({ error: "unavailable" }, { status: 503 });
+  }
+  if (gedrosselt !== "ok") {
+    return NextResponse.json(
+      { error: "rate limited" },
+      { status: 429, headers: { "Retry-After": "3600" } }
     );
   }
 
@@ -273,16 +323,9 @@ export async function POST(req: Request) {
   // Bestätigung an den Absender. Der Lead ist oben schon gesichert, deshalb
   // darf ein Fehler hier den Rest der Verarbeitung nicht abbrechen.
   try {
-    const mail = bestaetigungsmail({
-      anrede,
-      vorname,
-      nachname,
-      firmenname,
-      email,
-      telefon,
-      produkt,
-      beschreibung,
-    });
+    // Nur die Art der Anfrage (Partnerprogramm oder Kontakt) bestimmt den
+    // festen Text; kein Formularwert landet in der Mail.
+    const mail = bestaetigungsmail(produkt === "Partnerprogramm" ? "partner" : "kontakt");
     await resend.emails.send({
       from: FROM,
       to: email,
