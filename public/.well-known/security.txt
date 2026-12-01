@@ -1,0 +1,6 @@
+# Sicherheitskontakt fuer smart-signals.de nach RFC 9116
+# Schwachstellen und Sicherheitsvorfaelle bitte per E-Mail melden.
+Contact: mailto:rainer.roloff@comms-connect.de
+Expires: 2027-11-29T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://smart-signals.de/.well-known/security.txt
