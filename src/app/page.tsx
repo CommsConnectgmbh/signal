@@ -9,7 +9,7 @@ import { produkte } from "@/lib/produkte";
 export const metadata = {
   title: "Software empfehlen statt selbst bauen",
   description:
-    "Sieben eigene Software-Produkte, ein Rahmenvertrag. Du empfiehlst, Smart Signals schließt ab, rechnet ab und macht den Support. Kein Lager, kein Invest, keine Abnahmepflicht.",
+    "Empfiehl als Partner von Smart Signals passende Software an Betriebe, Kanzleien und Vereine. Wir übernehmen Vertrag, Abrechnung und Support.",
   alternates: { canonical: "https://smart-signals.de" },
 };
 
@@ -133,6 +133,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function HomePage() {
   const imProgramm = produkte.filter((p) => p.partnerprogramm === "aktiv");
+  const beispiel = imProgramm.find((p) => p.slug === "belegify");
   const inVorbereitung = produkte.filter((p) => p.partnerprogramm === "geplant");
 
   return (
@@ -140,140 +141,70 @@ export default function HomePage() {
       <Navbar />
       <main className="bg-white text-text-primary overflow-x-hidden">
 
-        {/* HERO */}
-        <section className="relative overflow-hidden px-4 sm:px-6 pt-32 pb-20 md:pt-40 md:pb-28">
-          <div aria-hidden className="ss-grid pointer-events-none absolute inset-0" />
-          <div
-            aria-hidden
-            className="ss-glow pointer-events-none absolute -top-32 -right-24 h-[560px] w-[560px] rounded-full"
-          />
-
-          <div className="relative mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-14 lg:gap-16 items-center">
-            <div>
-              <div className="ss-rise inline-flex items-center gap-2 mb-6 rounded-full border border-brand/25 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand shadow-sm">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-                Partnerprogramm
-              </div>
-              <h1
-                style={{ animationDelay: "50ms" }}
-                className="ss-rise text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08] mb-6"
-              >
-                Verkauf Software, die es schon gibt.
+        <section aria-labelledby="partner-heading" className="px-5 pb-12 pt-28 sm:px-6 md:pb-20 md:pt-40">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <div className="ss-rise">
+              <p className="mb-4 font-semibold text-brand">Partnerprogramm für Berater und Freelancer</p>
+              <h1 id="partner-heading" className="max-w-xl text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+                Welche Software hilft deinen Kunden weiter?
               </h1>
-              <p
-                style={{ animationDelay: "100ms" }}
-                className="ss-rise text-lg sm:text-xl text-text-secondary leading-relaxed max-w-xl mb-10"
-              >
-                Du berätst Betriebe, Kanzleien oder Vereine und weißt, wo es
-                hakt. Wir haben die Software dafür. Du empfiehlst, wir schließen
-                ab, rechnen ab und machen den Support.
+              <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-text-secondary sm:text-xl">
+                Du kennst die Abläufe im Betrieb und empfiehlst eine passende App.
+                Wir kümmern uns um Vertrag, Rechnung und Support. Wenn dein Kunde zahlt, bekommst du eine Provision.
               </p>
-              <div
-                style={{ animationDelay: "160ms" }}
-                className="ss-rise flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
-              >
-                <a
-                  href="#anmeldung"
-                  className="ss-cta inline-flex items-center justify-center gap-2 bg-accent text-white font-semibold px-8 py-3.5 rounded-full text-base hover:bg-accent-hover"
-                >
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a href="#anmeldung" className="ss-cta inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 font-semibold text-white hover:bg-accent-hover">
                   Partner werden
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
                 </a>
-                <a
-                  href="#sortiment"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-base font-semibold text-text-primary border border-border bg-white hover:border-brand hover:text-brand transition-colors"
-                >
+                <a href="#sortiment" className="inline-flex min-h-12 items-center font-semibold text-brand underline underline-offset-4 hover:text-brand-hover">
                   Sortiment ansehen
                 </a>
               </div>
-
-              <dl
-                style={{ animationDelay: "220ms" }}
-                className="ss-rise mt-12 grid grid-cols-3 gap-6 max-w-md border-t border-border pt-6"
-              >
-                <div>
-                  <dt className="text-2xl font-bold tracking-tight">{produkte.length}</dt>
-                  <dd className="mt-1 text-xs text-text-secondary leading-snug">Produkte im Haus</dd>
-                </div>
-                <div>
-                  <dt className="text-2xl font-bold tracking-tight">{imProgramm.length}</dt>
-                  <dd className="mt-1 text-xs text-text-secondary leading-snug">Programme aktiv</dd>
-                </div>
-                <div>
-                  <dt className="text-2xl font-bold tracking-tight">0 €</dt>
-                  <dd className="mt-1 text-xs text-text-secondary leading-snug">Einstieg</dd>
-                </div>
-              </dl>
             </div>
 
-            {/* Das Angebot ist das Sortiment, also zeigt der Hero das Sortiment. */}
-            <div
-              style={{ animationDelay: "200ms" }}
-              className="ss-rise lg:justify-self-end w-full max-w-md"
-            >
-              <div className="rounded-3xl border border-border bg-white p-6 sm:p-8 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
-                    Dein Sortiment
-                  </span>
-                  <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-brand">
-                    {imProgramm.length} sofort vermittelbar
-                  </span>
+            {beispiel && (
+              <article aria-labelledby="empfehlung" className="ss-rise border-t-4 border-brand bg-brand-soft p-5 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <Image src="/images/icons/belegify.png" alt="" width={44} height={44} priority />
+                  <p className="text-sm font-semibold text-brand">Ein Beispiel mit {beispiel.name}</p>
                 </div>
-                {/* Status je Produkt statt einer 7, die mehr verspricht als
-                    offen steht. Auf einer Partnerseite ist Ueberversprechen
-                    teurer als eine kleinere Zahl. */}
-                <ul className="mt-6 divide-y divide-border border-y border-border">
-                  {produkte.map((p) => (
-                    <li key={p.slug} className="flex items-center justify-between gap-3 py-3">
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold truncate">{p.name}</div>
-                        <div className="text-xs text-text-secondary truncate">{p.kategorie}</div>
-                      </div>
-                      {p.partnerprogramm === "aktiv" ? (
-                        <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent-hover">
-                          läuft
-                        </span>
-                      ) : p.partnerprogramm === "geplant" ? (
-                        <span className="shrink-0 rounded-full bg-surface-hover border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-text-secondary">
-                          Programm in Planung
-                        </span>
-                      ) : (
-                        <span className="shrink-0 text-[10px] uppercase tracking-wide text-text-muted">
-                          kein Programm
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 flex items-center gap-2 text-sm font-medium">
-                  <Check />
-                  Ein Rahmenvertrag für alles
+                <h2 id="empfehlung" className="mt-5 text-pretty text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+                  Auf dem Bewirtungsbeleg fehlt der Anlass.
+                </h2>
+                <p className="mt-3 leading-relaxed text-text-secondary">
+                  Jeden Monat fragt die Kanzlei beim Betrieb nach, wer beim Essen dabei war und worum es ging.
                 </p>
-              </div>
+                <div className="mt-5 border-t border-brand/25 pt-5">
+                  <h3 className="font-semibold">Deine Empfehlung</h3>
+                  <p className="mt-2 leading-relaxed text-text-secondary">
+                    Zeig dem Betrieb, wie {beispiel.name} direkt nach dem Foto nach Anlass und Teilnehmern fragt. Bei Interesse gibst du deinen Empfehlungslink weiter.
+                  </p>
+                  <a href={beispiel.url} target="_blank" rel="noopener"
+                    className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4 hover:text-brand-hover">
+                    {beispiel.name} ansehen
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            )}
+          </div>
+          <dl className="mx-auto mt-10 grid max-w-6xl grid-cols-3 gap-3 border-t border-border pt-6 sm:mt-16 sm:gap-8">
+            <div>
+              <dt className="text-sm text-text-secondary">Produkte im Haus</dt>
+              <dd className="mt-1 text-2xl font-bold tracking-tight">{produkte.length}</dd>
             </div>
-          </div>
+            <div>
+              <dt className="text-sm text-text-secondary">Aktive Programme</dt>
+              <dd className="mt-1 text-2xl font-bold tracking-tight">{imProgramm.length}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-text-secondary">Kosten für den Einstieg</dt>
+              <dd className="mt-1 text-2xl font-bold tracking-tight">0 €</dd>
+            </div>
+          </dl>
         </section>
-
-        {/* LAUFBAND: das Sortiment in Bewegung, statt einer Logo-Wand mit
-            fremden Marken, die wir nicht haben. */}
-        <div className="ss-marquee-mask border-y border-border bg-surface py-5 overflow-hidden">
-          <div className="ss-marquee flex w-max">
-            {[0, 1].map((durchlauf) => (
-              <div key={durchlauf} aria-hidden={durchlauf === 1} className="flex items-center gap-10 pr-10">
-                {produkte.map((p) => (
-                  <span key={p.slug} className="flex items-center gap-2.5 whitespace-nowrap">
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand/40" />
-                    <span className="text-sm font-semibold">{p.name}</span>
-                    <span className="text-sm text-text-secondary">{p.kategorie}</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* WARUM */}
         <section className="px-4 sm:px-6 py-24 md:py-28">
@@ -281,11 +212,10 @@ export default function HomePage() {
             <div className="ss-reveal mb-12 max-w-2xl">
               <Eyebrow>Warum mit uns</Eyebrow>
               <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight">
-                Du bringst die Kunden. Den Rest haben wir.
+                Wer übernimmt welche Aufgabe?
               </h2>
               <p className="mt-3 text-text-secondary leading-relaxed">
-                Wir entwickeln jedes Produkt selbst. Wenn etwas fehlt,
-                entscheidet kein fremder Hersteller darüber, ob es kommt.
+                Du vermittelst Software aus unserem eigenen Haus. Bei Produktfragen erreichst du das Team, das die App entwickelt.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -323,9 +253,7 @@ export default function HomePage() {
                 Was du empfehlen kannst
               </h2>
               <p className="mt-3 text-text-secondary leading-relaxed">
-                Für alle {imProgramm.length} läuft das Programm, du kannst sofort
-                starten. Jedes löst ein konkretes Problem und hat seinen eigenen
-                Kundenkreis. Du entscheidest, was zu deinen Leuten passt.
+                Für diese Produkte ist das Partnerprogramm aktiv. Wähle die Apps, die zu deinen Kunden passen.
               </p>
             </div>
 
