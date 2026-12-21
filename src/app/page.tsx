@@ -177,7 +177,7 @@ export default function HomePage() {
                 <div className="mt-5 border-t border-brand/25 pt-5">
                   <h3 className="font-semibold">Deine Empfehlung</h3>
                   <p className="mt-2 leading-relaxed text-text-secondary">
-                    Zeig dem Betrieb, wie {beispiel.name} direkt nach dem Foto nach Anlass und Teilnehmern fragt. Bei Interesse gibst du deinen Empfehlungslink weiter.
+                    Zeig dem Betrieb den Bewirtungsmodus. Nur wenn der Betrieb ihn einschaltet, fragt {beispiel.name} nach Anlass und Teilnehmern. Bei Interesse gibst du deinen Empfehlungslink weiter.
                   </p>
                   <a href={beispiel.url} ping={produktPing(beispiel.slug)} target="_blank" rel="noopener"
                     className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4 hover:text-brand-hover">

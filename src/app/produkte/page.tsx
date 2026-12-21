@@ -39,8 +39,8 @@ export default function ProduktePage() {
               Alles, was wir gebaut haben
             </h1>
             <p className="mt-5 text-lg text-text-secondary leading-relaxed max-w-2xl">
-              Acht Produkte, jedes mit eigener Seite, eigenem Vertrag und
-              eigenem Preis. Die Preise stehen auf der jeweiligen Produktseite,
+              Acht Produkte, jedes mit eigener Seite und eigenem Vertrag. Die Preise
+              für kostenpflichtige Angebote stehen auf der jeweiligen Produktseite,
               damit sie dort aktuell bleiben.
             </p>
           </div>
