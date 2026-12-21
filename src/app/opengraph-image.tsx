@@ -3,7 +3,7 @@ import { produkte, produkteBetrieb } from "@/lib/produkte";
 
 export const runtime = "edge";
 export const alt =
-  "Smart Signals Partnerprogramm: acht eigene Software-Produkte, ein Rahmenvertrag";
+  "Smart Signals Partnerprogramm: sieben eigene Software-Produkte, ein Rahmenvertrag";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
