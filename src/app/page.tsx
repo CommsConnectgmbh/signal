@@ -150,7 +150,7 @@ export default function HomePage() {
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-text-secondary sm:text-xl">
                 Du kennst die Abläufe im Betrieb und empfiehlst eine passende App.
-                Wir kümmern uns um Vertrag, Rechnung und Support. Wenn ein über deinen Empfehlungslink geworbener Kunde einen kostenpflichtigen Vertrag abschließt und bezahlt, bekommst du eine Provision.
+                Wir kümmern uns um Vertrag, Rechnung und Support. Wenn ein über deinen Empfehlungslink geworbener Kunde einen kostenpflichtigen Vertrag abschließt und bezahlt, bekommst du eine Provision nach den Konditionen des Produkts.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <a href="#anmeldung" className="ss-cta inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 font-semibold text-white hover:bg-accent-hover">
