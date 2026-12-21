@@ -179,7 +179,7 @@ export default function HomePage() {
                   <p className="mt-2 leading-relaxed text-text-secondary">
                     Zeig dem Betrieb, wie {beispiel.name} direkt nach dem Foto nach Anlass und Teilnehmern fragt. Bei Interesse gibst du deinen Empfehlungslink weiter.
                   </p>
-                  <a href={beispiel.url} target="_blank" rel="noopener"
+                  <a href={beispiel.url} ping={produktPing(beispiel.slug)} target="_blank" rel="noopener"
                     className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4 hover:text-brand-hover">
                     {beispiel.name} ansehen
                     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
