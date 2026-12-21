@@ -10,7 +10,7 @@ import { produkte, produkteBetrieb, produktePrivat } from "@/lib/produkte";
 export const metadata = {
   title: "Produkte",
   description:
-    "Alle Produkte von Smart Signals im Überblick: Belegify, Obacht, Obacht Talents, Conduit, Simvi, Swing & Savor und DealBuddy.",
+    "Alle Produkte von Smart Signals im Überblick: Belegify, Obacht, Obacht Talents, Conduit, Simvi, Swing & Savor, Tagesteller und DealBuddy.",
   alternates: { canonical: "https://smart-signals.de/produkte" },
 };
 
@@ -39,8 +39,8 @@ export default function ProduktePage() {
               Alles, was wir gebaut haben
             </h1>
             <p className="mt-5 text-lg text-text-secondary leading-relaxed max-w-2xl">
-              Sieben Produkte, jedes mit eigener Seite, eigenem Vertrag und
-              eigenem Preis. Die Preise stehen auf der jeweiligen Produktseite,
+              Acht Produkte, jedes mit eigener Seite und eigenem Vertrag. Die Preise
+              für kostenpflichtige Angebote stehen auf der jeweiligen Produktseite,
               damit sie dort aktuell bleiben.
             </p>
           </div>

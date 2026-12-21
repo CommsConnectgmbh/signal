@@ -92,7 +92,7 @@ export default async function OG() {
               display: "flex",
             }}
           >
-            Verkauf Software, die es schon gibt.
+            Welche Software hilft deinen Kunden weiter?
           </div>
           <div
             style={{
