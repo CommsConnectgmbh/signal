@@ -40,9 +40,8 @@ export default function ProduktePage() {
               Alles, was wir gebaut haben
             </h1>
             <p className="mt-5 text-lg text-text-secondary leading-relaxed max-w-2xl">
-              {produktzahlWortGross} Produkte, jedes mit eigener Seite, eigenem Vertrag und
-              eigenem Preis. Die Preise stehen auf der jeweiligen Produktseite,
-              damit sie dort aktuell bleiben.
+              {produktzahlWortGross} Produkte, jedes mit eigener Seite. Die Preise stehen auf
+              der jeweiligen Produktseite, damit sie dort aktuell bleiben.
             </p>
           </div>
         </section>
@@ -140,8 +139,8 @@ export default function ProduktePage() {
               </span>
               <h2 className="mt-3 text-2xl font-bold tracking-tight">Mitarbeitervorteile</h2>
               <p className="mt-3 text-text-secondary leading-relaxed max-w-2xl">
-                Neben der eigenen Software vermitteln wir ein Geräte-Benefit-
-                Programm für Belegschaften: Mitarbeitende mieten Technik über den
+                Neben der eigenen Software vermitteln wir ein
+                Geräte-Benefit-Programm für Belegschaften: Mitarbeitende mieten Technik über den
                 Arbeitgeber, für das Unternehmen kostenfrei. Anbieter ist
                 JobHandy, wir stellen nur den Kontakt her.
               </p>

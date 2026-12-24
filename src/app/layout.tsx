@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Smart Signals",
   },
   description:
-    "Empfiehl als Partner von Smart Signals passende Software an Betriebe, Kanzleien und Vereine. Wir übernehmen Vertrag, Abrechnung und Support.",
+    "Empfiehl als Partner von Smart Signals passende Software an Betriebe und Kanzleien. Wir übernehmen Vertrag, Abrechnung und Support.",
   keywords: [
     "Software als Vertriebspartner verkaufen",
     "SaaS Vertriebspartner werden",

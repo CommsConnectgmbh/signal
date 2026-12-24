@@ -9,7 +9,7 @@ import { produkte } from "@/lib/produkte";
 export const metadata = {
   title: "Software empfehlen statt selbst bauen",
   description:
-    "Empfiehl als Partner von Smart Signals passende Software an Betriebe, Kanzleien und Vereine. Wir übernehmen Vertrag, Abrechnung und Support.",
+    "Empfiehl als Partner von Smart Signals passende Software an Betriebe und Kanzleien. Wir übernehmen Vertrag, Abrechnung und Support.",
   alternates: { canonical: "https://smart-signals.de" },
 };
 
@@ -20,8 +20,8 @@ export const metadata = {
 
 const argumente = [
   {
-    titel: "Ein Vertrag für das ganze Portfolio",
-    text: "Du unterschreibst einmal, nicht je Produkt. Kommt ein Produkt dazu, kommt eine Anlage dazu. Du unterschreibst nicht neu.",
+    titel: "Ein Rahmenvertrag für alle Partnerprogramme",
+    text: "Du unterschreibst einmal. Der Rahmenvertrag gilt für alle Produkte mit Partnerprogramm.",
     gross: true,
   },
   {
@@ -30,7 +30,7 @@ const argumente = [
   },
   {
     titel: "Support ist nicht dein Problem",
-    text: "Fragen zum Produkt beantworten wir. Du verlierst keine Zeit mit Einrichtung oder Störungen.",
+    text: "Fragen zum Produkt beantworten wir.",
   },
   {
     titel: "Du empfiehlst, wir schließen ab",
@@ -48,12 +48,12 @@ const ablauf = [
   {
     nummer: "02",
     titel: "Rahmenvertrag unterschreiben",
-    text: "Du bekommst einen Vertrag für das gesamte Portfolio. Die Konditionen je Produkt stehen als Anlage darin.",
+    text: "Du bekommst einen Vertrag für alle Produkte mit Partnerprogramm. Die Konditionen stehen in den Anlagen.",
   },
   {
     nummer: "03",
     titel: "Empfehlen",
-    text: "Du bekommst deinen Empfehlungslink, Unterlagen und Zugang zum Partnerbereich. Abgeschlossen und abgerechnet wird von uns.",
+    text: "Du registrierst dich je Produkt im Partnerportal und bekommst deinen Empfehlungslink, Unterlagen und Zugang zum Partnerbereich. Abgeschlossen und abgerechnet wird von uns.",
   },
   {
     nummer: "04",
@@ -65,11 +65,11 @@ const ablauf = [
 const klarstellungen = [
   {
     titel: "Du bist Vermittler, nicht Vertreter",
-    text: "Du empfiehlst und stellst Kontakt her. Verträge schließen wir im eigenen Namen. Du hast keine Abschlussvollmacht und keine Inkassoberechtigung, damit auch keine Haftung für den laufenden Vertrag.",
+    text: "Du empfiehlst und stellst Kontakt her. Verträge schließen wir im eigenen Namen. Du hast keine Abschlussvollmacht und keine Inkassoberechtigung.",
   },
   {
     titel: "Keine Kaltakquise",
-    text: "Unaufgeforderte Werbung per Mail, Telefon oder Messenger ist ausgeschlossen. Das Programm ist auf Empfehlung in bestehende Beziehungen ausgelegt, nicht auf Massenansprache.",
+    text: "Unaufgeforderte Werbung per Mail, Telefon oder Messenger ist ausgeschlossen.",
   },
   {
     titel: "Keine Kosten, keine Abnahme",
@@ -84,31 +84,27 @@ const klarstellungen = [
 const faqs = [
   {
     q: "Was kostet die Teilnahme?",
-    a: "Nichts. Es gibt keine Startgebühr, keine Lizenz, kein Starterpaket und keine Pflicht, selbst ein Produkt zu kaufen. Wer dir so etwas verkaufen will, macht ein anderes Geschäft als wir.",
+    a: "Nichts. Es gibt keine Startgebühr, keine Lizenz, kein Starterpaket und keine Pflicht, selbst ein Produkt zu kaufen.",
   },
   {
     q: "Wo stehen die Provisionen?",
-    a: "Im Rahmenvertrag und in den Produkt-Anlagen dazu. Wir veröffentlichen keine Sätze, weil öffentliche Provisionsangaben den Produktpreis verwässern. Du bekommst die Konditionen vollständig, bevor du unterschreibst.",
+    a: "Im Rahmenvertrag und in den Anlagen dazu. Du bekommst die Konditionen vollständig, bevor du unterschreibst.",
   },
   {
     q: "Muss ich alle Produkte anbieten?",
-    a: "Nein. Du empfiehlst, was zu deinem Kundenkreis passt. Der Rahmenvertrag deckt das Portfolio ab, verpflichtet dich aber zu keinem einzelnen Produkt.",
+    a: "Nein. Du empfiehlst, was zu deinem Kundenkreis passt. Der Rahmenvertrag verpflichtet dich zu keinem einzelnen Produkt.",
   },
   {
-    q: "Brauche ich ein Gewerbe?",
-    a: "Ja. Das Programm steht Unternehmern offen, Verbraucher können nicht teilnehmen. Abgerechnet wird per Gutschrift an deine Firma.",
+    q: "Wer kann teilnehmen?",
+    a: "Das Programm steht Unternehmern offen, Verbraucher können nicht teilnehmen. Abgerechnet wird per Gutschrift an deine Firma.",
   },
   {
     q: "Muss ich Kundengespräche oder Support übernehmen?",
-    a: "Nein. Du stellst den Kontakt her, den Rest machen wir: Angebot, Vertrag, Einrichtung, Support und Rechnung.",
-  },
-  {
-    q: "Ist das ein Strukturvertrieb mit Downline?",
-    a: "Nein. Es gibt keine Ebenen, keine geworbenen Werber und keine Vergütung dafür, andere Partner anzuwerben. Vergütet wird ausschließlich der Kunde, den du bringst.",
+    a: "Nein. Du stellst den Kontakt her, den Rest machen wir: Vertrag, Support und Rechnung.",
   },
   {
     q: "Wie schnell kann ich anfangen?",
-    a: "Sobald der Rahmenvertrag unterschrieben ist. Empfehlungslink, Unterlagen und der Zugang zum Partnerbereich kommen mit den Vertragsunterlagen.",
+    a: "Sobald der Rahmenvertrag unterschrieben ist.",
   },
 ];
 
@@ -134,8 +130,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function HomePage() {
   const imProgramm = produkte.filter((p) => p.partnerprogramm === "aktiv");
   const beispiel = imProgramm.find((p) => p.slug === "belegify");
-  // Der Kasten nennt die Software "bereits live", deshalb zählt hier auch der Produktstatus.
-  const inVorbereitung = produkte.filter((p) => p.partnerprogramm === "geplant" && p.status === "live");
+  const ohneProgramm = produkte.filter((p) => p.partnerprogramm === "keins");
 
   return (
     <>
@@ -179,7 +174,7 @@ export default function HomePage() {
                 <div className="mt-5 border-t border-brand/25 pt-5">
                   <h3 className="font-semibold">Deine Empfehlung</h3>
                   <p className="mt-2 leading-relaxed text-text-secondary">
-                    Zeig dem Betrieb, wie {beispiel.name} direkt nach dem Foto nach Anlass und Teilnehmern fragt. Bei Interesse gibst du deinen Empfehlungslink weiter.
+                    Zeig dem Betrieb, wie {beispiel.name} bei einer Bewirtung nach Anlass und Teilnehmern fragt. Bei Interesse gibst du deinen Empfehlungslink weiter.
                   </p>
                   <a href={beispiel.url} target="_blank" rel="noopener"
                     className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4 hover:text-brand-hover">
@@ -229,7 +224,7 @@ export default function HomePage() {
                 Wer übernimmt welche Aufgabe?
               </h2>
               <p className="mt-3 text-text-secondary leading-relaxed">
-                Du vermittelst Software aus unserem eigenen Haus. Bei Produktfragen erreichst du das Team, das die App entwickelt.
+                Du vermittelst Software aus unserem eigenen Haus.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -316,18 +311,15 @@ export default function HomePage() {
                   </div>
                 </a>
               ))}
-              {inVorbereitung.length > 0 && (
-                <div className="ss-reveal flex flex-col justify-center rounded-2xl border border-dashed border-border bg-white p-6 sm:p-8">
+              {ohneProgramm.length > 0 && (
+                <div className="ss-reveal sm:col-span-2 flex flex-col justify-center rounded-2xl border border-dashed border-border bg-white p-6 sm:p-8">
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
-                    Partnerprogramm in Planung
+                    Produkte ohne Partnerprogramm
                   </h3>
                   <p className="mt-3 text-text-secondary leading-relaxed">
-                    Die Software für {inVorbereitung.map((p) => p.name).join(" und ")} ist bereits live.{" "}
-                    {inVorbereitung.length === 1
-                      ? "Dafür gibt es allerdings noch kein laufendes Partnerprogramm."
-                      : "Für diese Produkte gibt es allerdings noch kein laufendes Partnerprogramm."}{" "}
-                    Sobald es startet, kommt es als Anlage zu deinem bestehenden
-                    Vertrag dazu.
+                    Für{" "}
+                    {ohneProgramm.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " und $1")}{" "}
+                    gibt es derzeit kein Partnerprogramm.
                   </p>
                 </div>
               )}

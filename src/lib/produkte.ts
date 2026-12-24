@@ -17,15 +17,13 @@ export type ProduktSegment = "betrieb" | "privat";
 
 /**
  * Stand des Partnerprogramms je Produkt.
- * - "aktiv":   Programm läuft, Konditionen stehen als Anlage im Rahmenvertrag
- * - "geplant": Programm soll kommen, ist aber noch nicht aufgelegt
- * - "keins":   bewusst kein Partnerprogramm vorgesehen
+ * - "aktiv": Programm läuft, das Produkt steht in Anlage 1 des Rahmenvertrags
+ * - "keins": derzeit kein Partnerprogramm
  *
- * Wichtig für /partner: unter "Kommt dazu" dürfen nur "geplant"-Produkte
- * stehen. Ein Produkt ohne vorgesehenes Programm dort zu listen, wäre ein
- * Versprechen, das niemand einlösen will.
+ * Bewusst ohne "geplant": Ein angekündigtes Programm wäre ein Versprechen,
+ * das weder Vertrag noch Vertriebsdoku decken.
  */
-export type PartnerprogrammStand = "aktiv" | "geplant" | "keins";
+export type PartnerprogrammStand = "aktiv" | "keins";
 
 export type Produkt = {
   slug: string;
@@ -60,8 +58,8 @@ export const produkte: Produkt[] = [
     zielgruppe: "Selbstständige, kleine Betriebe, Steuerkanzleien",
     punkte: [
       "Bewirtungsbeleg mit Anlass, Teilnehmern und Trinkgeld",
-      "Aufteilung 70/30 und PDF mit Korrekturhistorie",
-      "DATEV-fertig für sevDesk, Lexware und DATEV",
+      "Aufteilung 70/30 im PDF",
+      "Übergabe per DATEV-Belegmail, an sevDesk oder Lexware",
     ],
     url: "https://belegify.app",
     domain: "belegify.app",
@@ -76,12 +74,12 @@ export const produkte: Produkt[] = [
     segment: "betrieb",
     claim: "Wer arbeitet heute an welchem Standort.",
     beschreibung:
-      "Personaleinsatz, Zeiterfassung und Ausrüstungsverwaltung für Betriebe, die an wechselnden Standorten arbeiten. Die Leitung sieht in einer Ansicht, wer eingeteilt ist, wer eingestempelt hat und welches Gerät ausgegeben wurde.",
-    zielgruppe: "Handwerk, Gastronomie, Sicherheitsdienste, Veranstalter",
+      "Personaleinsatz, Zeiterfassung und Ausrüstungsverwaltung für Betriebe mit mehreren Standorten. Die Leitung sieht, wer eingeteilt ist, wer eingestempelt hat und welches Gerät ausgegeben wurde.",
+    zielgruppe: "Sicherheitsdienste, Handwerk, Dienstleister, Veranstalter",
     punkte: [
       "Einsatzplanung je Standort",
       "Zeiterfassung per App, Scan oder Anruf",
-      "Ausrüstung mit lückenlosem Ausgabe-Protokoll",
+      "Ausrüstung mit Ausgabe-Protokoll",
     ],
     url: "https://obacht.app",
     domain: "obacht.app",
@@ -99,15 +97,14 @@ export const produkte: Produkt[] = [
       "Vermittlungsportal für freie Fachkräfte und Schichtpersonal. Betriebe schreiben ihren Bedarf aus, passende Profile werden vorgeschlagen, die Vermittlung läuft über die Plattform.",
     zielgruppe: "Betriebe mit Personalbedarf, Freelancer, Schichtkräfte",
     punkte: [
-      "Zwei Segmente: Fachkräfte und Schichtpersonal",
-      "Vorschläge statt Lebenslauf-Stapel",
-      "Optional an Obacht angebunden",
+      "Fachkräfte und Schichtpersonal",
+      "Vorschläge statt Bewerbungsstapel",
     ],
     url: "https://talents.obacht.app",
     domain: "talents.obacht.app",
     // Registrierung für Talente und Firmen ist öffentlich offen (geprüft 24.12.2026).
     status: "live",
-    partnerprogramm: "geplant",
+    partnerprogramm: "keins",
   },
   {
     slug: "conduit",
@@ -116,12 +113,12 @@ export const produkte: Produkt[] = [
     segment: "betrieb",
     claim: "Der eigene Rechner, bedienbar vom Handy.",
     beschreibung:
-      "Conduit verbindet das Handy mit dem KI-Assistenten auf dem eigenen Rechner. Aufträge unterwegs diktieren, Ergebnisse später am Schreibtisch weiterverwenden.",
+      "Conduit verbindet Handy oder Browser mit Claude Code, Gemini und OpenAI Codex auf dem eigenen Rechner. Ollama ist für lokalen Textchat ohne Werkzeuge verfügbar.",
     zielgruppe: "Selbstständige und Teams, die viel unterwegs sind",
     punkte: [
-      "Text und Sprache",
-      "Kopplung ohne fremden Cloud-Account",
-      "Als App und im Browser",
+      "App und Bridge kostenlos, auch für Unternehmen",
+      "Eigener KI-Zugang erforderlich",
+      "Chatverläufe auf dem eigenen Rechner",
     ],
     url: "https://tryconduit.de",
     domain: "tryconduit.de",
@@ -133,14 +130,14 @@ export const produkte: Produkt[] = [
     name: "Simvi",
     kategorie: "Familie",
     segment: "privat",
-    claim: "Messenger und Notruf für Großeltern.",
+    claim: "Nachrichten und Anrufe mit der Familie.",
     beschreibung:
-      "Nachrichten, Videoanrufe und Notruf in einer Oberfläche, die für ältere Menschen gebaut ist. Eingerichtet wird sie von der Familie, bedient wird sie mit großen Flächen und klarer Schrift.",
+      "App für ältere Menschen und ihre Familien mit großen Karten und Knöpfen. Das Gerät der älteren Person braucht zur Kopplung keine eigene E-Mail-Adresse und kein Passwort.",
     zielgruppe: "Familien mit älteren Angehörigen",
     punkte: [
-      "Große Bedienelemente, keine Menü-Ebenen",
-      "Einrichtung per Kopplungscode durch die Familie",
-      "Notruf an hinterlegte Kontakte",
+      "Nachrichten, Sprachnachrichten und Fotos",
+      "Anrufe mit Video oder nur mit Ton",
+      "Für iPhone, iPad, Android und Browser",
     ],
     url: "https://simvi.de",
     domain: "simvi.de",
@@ -160,7 +157,9 @@ export const produkte: Produkt[] = [
     url: "https://swingandsavor.at",
     domain: "swingandsavor.at",
     status: "live",
-    partnerprogramm: "aktiv",
+    // Steht nicht in Anlage 1 des Vermittlungsvertrags 2.1, § 4 Abs. 4 f schließt
+    // dafür eine Provision aus. Eine Partnerseite gibt es nicht (geprüft 24.12.2026).
+    partnerprogramm: "keins",
   },
   {
     slug: "tagesteller",
@@ -169,7 +168,7 @@ export const produkte: Produkt[] = [
     segment: "betrieb",
     claim: "Schau, was es heute gibt.",
     beschreibung:
-      "Gäste sehen auf einer Karte, wo es heute Mittag was gibt, ohne Konto und ohne Umweg. Betriebe pflegen ihr Angebot, indem sie ein Foto ihres Aushangs an einen Telegram-Bot schicken.",
+      "Gäste sehen auf einer Karte, wo es heute Mittag was gibt, ohne Konto. Betriebe pflegen ihr Angebot, indem sie ein Foto ihres Aushangs an einen Telegram-Bot schicken oder im Browser hochladen.",
     zielgruppe: "Wirtshäuser, Bäckereien, Metzgereien, Imbisse und Kantinen",
     punkte: [
       "Ein Foto genügt zur Pflege",
@@ -179,7 +178,7 @@ export const produkte: Produkt[] = [
     url: "https://tagesteller.app",
     domain: "tagesteller.app",
     status: "live",
-    partnerprogramm: "geplant",
+    partnerprogramm: "keins",
   },
   {
     slug: "dealbuddy",
@@ -189,11 +188,15 @@ export const produkte: Produkt[] = [
     // Sprachregel aus /Volumes/Code/Vertrieb/README.md: DealBuddy verwendet nie
     // die Wörter Wette, Einsatz, Quote oder Gewinn. Formulierungen deshalb an
     // die freigegebene Flyer-Copy angeglichen.
-    claim: "Challenges und Tipprunden unter Freunden.",
+    claim: "Challenges mit Freunden.",
     beschreibung:
-      "Challenges und Tipprunden im Freundeskreis anlegen und nachhalten. Kein Geld im Spiel, stattdessen ein Zuverlässigkeits-Score und Sammelkarten.",
-    zielgruppe: "Freundeskreise, Vereine und Kollegen",
-    punkte: ["Kein Geld im Spiel", "Nachvollziehbare Auswertung", "Für Gruppen gebaut"],
+      "Challenges mit Frist und einer vereinbarten Tat für den Verlierer. Eine Person meldet das Ergebnis, die andere bestätigt es oder widerspricht.",
+    zielgruppe: "Freundeskreise",
+    punkte: [
+      "Fotos und Videos als Beweis in der Challenge",
+      "Ranglisten und Chat mit Freunden",
+      "Kostenlos, ohne Käufe und Werbung, ab 18 Jahren",
+    ],
     url: "https://deal-buddy.app",
     domain: "deal-buddy.app",
     status: "live",

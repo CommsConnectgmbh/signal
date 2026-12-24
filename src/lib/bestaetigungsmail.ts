@@ -100,7 +100,7 @@ export function bestaetigungsmail(art: "partner" | "kontakt"): Bestaetigung {
         ${schritt(
           2,
           "Du bekommst den Rahmenvertrag",
-          "Einmal unterschreiben, er gilt für das ganze Portfolio. Dazu kommt je Produkt eine Anlage mit den Konditionen. Du entscheidest, welche Produkte du empfehlen willst, und nur die werden Vertragsbestandteil."
+          "Einmal unterschreiben, er gilt für alle Produkte mit Partnerprogramm. Die Konditionen stehen in den Anlagen. Du entscheidest, welche Produkte du empfehlen willst."
         )}
         ${schritt(
           3,
@@ -138,7 +138,7 @@ export function bestaetigungsmail(art: "partner" | "kontakt"): Bestaetigung {
       "",
       "SO GEHT ES WEITER",
       "1. Wir schauen uns deine Anmeldung an. Innerhalb von zwei Werktagen bekommst du eine persoenliche Antwort, kein Automatismus.",
-      "2. Du bekommst den Rahmenvertrag. Einmal unterschreiben, er gilt fuer das ganze Portfolio. Dazu je Produkt eine Anlage mit den Konditionen. Du entscheidest, welche Produkte du empfehlen willst.",
+      "2. Du bekommst den Rahmenvertrag. Einmal unterschreiben, er gilt fuer alle Produkte mit Partnerprogramm. Die Konditionen stehen in den Anlagen. Du entscheidest, welche Produkte du empfehlen willst.",
       "3. Du bekommst deine Empfehlungslinks. Je Produkt einen eigenen Link, die Zuordnung siehst du jederzeit im Partnerbereich.",
       "4. Provision, sobald dein Kunde zahlt. Der Anspruch entsteht, wenn ein empfohlener Kunde einen kostenpflichtigen Vertrag abgeschlossen und bezahlt hat. Testphasen und Freimonate zaehlen nicht. Abgerechnet wird monatlich.",
       "",

@@ -5,7 +5,7 @@ type QA = { q: string; a: string };
 const faqs: QA[] = [
   {
     q: "Was ist Smart Signals?",
-    a: "Smart Signals ist die Marke, unter der wir unsere eigenen Software-Produkte bündeln. Entwickelt und betrieben werden sie von der Comms Connect GmbH. Jedes Produkt hat eine eigene Seite, einen eigenen Vertrag und einen eigenen Preis.",
+    a: "Smart Signals ist die Marke, unter der wir unsere eigenen Software-Produkte bündeln. Entwickelt und betrieben werden sie von der Comms Connect GmbH. Jedes Produkt hat eine eigene Seite.",
   },
   {
     q: "Muss ich mehrere Produkte nehmen?",
@@ -13,7 +13,7 @@ const faqs: QA[] = [
   },
   {
     q: "Wo finde ich die Preise?",
-    a: "Auf der jeweiligen Produktseite. Wir führen die Preise bewusst nur an einer Stelle, damit sie überall aktuell sind.",
+    a: "Auf der jeweiligen Produktseite.",
   },
   {
     q: "Wer ist mein Vertragspartner?",
@@ -21,15 +21,15 @@ const faqs: QA[] = [
   },
   {
     q: "Wie steht es um Datenschutz?",
-    a: "Die Produkte laufen auf Servern in der EU. Einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO stellen wir bereit. Details je Produkt stehen in dessen Datenschutzerklärung.",
+    a: "Details je Produkt stehen in dessen Datenschutzerklärung.",
   },
   {
     q: "Wer macht den Support?",
-    a: "Der Support läuft direkt über das jeweilige Produkt, weil dort die Leute sitzen, die es gebaut haben. Wenn Sie nicht weiterkommen, erreichen Sie uns auch über das Kontaktformular auf dieser Seite.",
+    a: "Der Support läuft direkt über das jeweilige Produkt. Wenn Sie nicht weiterkommen, erreichen Sie uns auch über das Kontaktformular auf dieser Seite.",
   },
   {
     q: "Kann ich die Produkte weiterempfehlen?",
-    a: "Ja. Für Berater, Kanzleien und Vertriebspartner gibt es ein Partnerprogramm mit einem Rahmenvertrag für das gesamte Portfolio. Die Konditionen nennen wir nach der Anmeldung.",
+    a: "Ja. Für Berater, Kanzleien und Vertriebspartner gibt es ein Partnerprogramm mit einem Rahmenvertrag für alle Produkte, die daran teilnehmen. Die Konditionen nennen wir nach der Anmeldung.",
   },
   {
     q: "Was ist mit Mobilfunk und Telekommunikation?",
@@ -57,7 +57,7 @@ export default function FAQSection() {
             style={{ animationDelay: "120ms" }}
             className="ss-reveal text-lg text-text-secondary leading-relaxed"
           >
-            Wenn Ihre Frage hier nicht beantwortet wird, schreiben Sie uns. Wir antworten in der Regel innerhalb eines Werktags.
+            Wenn Ihre Frage hier nicht beantwortet wird, schreiben Sie uns.
           </p>
         </div>
 

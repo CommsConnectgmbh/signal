@@ -13,6 +13,9 @@ const oeffentlich = (...teile: string[]) => path.join(process.cwd(), "public", .
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 const start = renderToStaticMarkup(<HomePage />);
 const aktiv = produkte.filter((p) => p.partnerprogramm === "aktiv");
+const ohne = produkte.filter((p) => p.partnerprogramm === "keins");
+const namen = (liste: { name: string }[]) => liste.map((p) => p.name).sort();
+const treffer = (html: string, muster: RegExp) => [...html.matchAll(muster)].map((m) => text(m[1]).trim());
 
 describe("Partnerprogramm", () => {
   it.each(produkte.filter((p) => existsSync(oeffentlich("flyer", `${p.slug}.pdf`))).map((p) => [p.slug, p.partnerprogramm] as const))(
@@ -26,17 +29,21 @@ describe("Partnerprogramm", () => {
   it("zählt und zeigt auf der Startseite nur aktive Programme", () => {
     expect(text(start)).toMatch(new RegExp(`Aktive Programme\\s+${aktiv.length}\\b`));
     const sortiment = start.slice(start.indexOf('id="sortiment"'), start.indexOf("So läuft es ab"));
-    for (const p of produkte) expect(sortiment.includes(`Ansicht von ${p.name.replace("&", "&amp;")}"`), p.name).toBe(p.partnerprogramm === "aktiv");
+    // Ganze Namen vergleichen: "Obacht" steckt auch in "Obacht Talents".
+    expect(treffer(sortiment, /alt="Ansicht von ([^"]*)"/g).sort()).toEqual(namen(aktiv));
+    expect(treffer(sortiment, /<h3 class="mt-2[^"]*">([^<]*)<\/h3>/g).sort()).toEqual(namen(aktiv));
+  });
+
+  it("nennt jedes Produkt ohne Programm, und nur diese", () => {
+    const satz = /Für ([^.]*?) gibt es derzeit kein Partnerprogramm\./.exec(text(start))?.[1] ?? "";
+    expect(satz.split(/, | und /).sort()).toEqual(namen(ohne));
   });
 });
 
 describe("Verfügbarkeit", () => {
-  it("nennt nur Produkte live, die auch die Produktseite als verfügbar führt", () => {
-    const genannt = /Die Software für (.*?) ist bereits live/.exec(text(start))?.[1] ?? "";
-    const zeilen = renderToStaticMarkup(<ProduktePage />).match(/<tr.*?<\/tr>/g) ?? [];
-    const inPlanung = produkte.filter((p) => genannt.includes(p.name));
-    expect(inPlanung.length).toBeGreaterThan(0);
-    for (const p of inPlanung) expect(text(zeilen.find((z) => text(z).trim().startsWith(p.name + " ")) ?? ""), p.name).toContain("Verfügbar");
+  it("zeigt je Produkt genau eine Zeile mit dem Stand aus den Produktdaten", () => {
+    const zellen = [...renderToStaticMarkup(<ProduktePage />).matchAll(/<tr class="border-b border-border align-top">(.*?)<\/tr>/g)].map((z) => treffer(z[1], /<td[^>]*>(.*?)<\/td>/g));
+    expect(zellen.map((z) => [z[0], z[3]])).toEqual(produkte.map((p) => [p.name, p.status === "live" ? "Verfügbar" : "In Vorbereitung"]));
   });
 
   it("hat für jedes verfügbare Produkt ein Symbol auf /links", () => {
