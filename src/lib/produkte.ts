@@ -105,7 +105,8 @@ export const produkte: Produkt[] = [
     ],
     url: "https://talents.obacht.app",
     domain: "talents.obacht.app",
-    status: "vorbereitung",
+    // Registrierung für Talente und Firmen ist öffentlich offen (geprüft 24.12.2026).
+    status: "live",
     partnerprogramm: "geplant",
   },
   {
@@ -196,7 +197,8 @@ export const produkte: Produkt[] = [
     url: "https://deal-buddy.app",
     domain: "deal-buddy.app",
     status: "live",
-    partnerprogramm: "aktiv",
+    // Vermittlungsvertrag (Fassung 2.1) und Flyer schließen eine Provision aus.
+    partnerprogramm: "keins",
   },
 ];
 

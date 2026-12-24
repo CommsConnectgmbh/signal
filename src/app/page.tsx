@@ -134,7 +134,8 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function HomePage() {
   const imProgramm = produkte.filter((p) => p.partnerprogramm === "aktiv");
   const beispiel = imProgramm.find((p) => p.slug === "belegify");
-  const inVorbereitung = produkte.filter((p) => p.partnerprogramm === "geplant");
+  // Der Kasten nennt die Software "bereits live", deshalb zählt hier auch der Produktstatus.
+  const inVorbereitung = produkte.filter((p) => p.partnerprogramm === "geplant" && p.status === "live");
 
   return (
     <>
@@ -315,23 +316,22 @@ export default function HomePage() {
                   </div>
                 </a>
               ))}
+              {inVorbereitung.length > 0 && (
+                <div className="ss-reveal flex flex-col justify-center rounded-2xl border border-dashed border-border bg-white p-6 sm:p-8">
+                  <h3 className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
+                    Partnerprogramm in Planung
+                  </h3>
+                  <p className="mt-3 text-text-secondary leading-relaxed">
+                    Die Software für {inVorbereitung.map((p) => p.name).join(" und ")} ist bereits live.{" "}
+                    {inVorbereitung.length === 1
+                      ? "Dafür gibt es allerdings noch kein laufendes Partnerprogramm."
+                      : "Für diese Produkte gibt es allerdings noch kein laufendes Partnerprogramm."}{" "}
+                    Sobald es startet, kommt es als Anlage zu deinem bestehenden
+                    Vertrag dazu.
+                  </p>
+                </div>
+              )}
             </div>
-
-            {inVorbereitung.length > 0 && (
-              <div className="ss-reveal mt-10 rounded-2xl border border-dashed border-border bg-white p-8">
-                <h3 className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
-                  Partnerprogramm in Planung
-                </h3>
-                <p className="mt-3 text-text-secondary leading-relaxed">
-                  Die Software für {inVorbereitung.map((p) => p.name).join(" und ")} ist bereits live.{" "}
-                  {inVorbereitung.length === 1
-                    ? "Dafür gibt es allerdings noch kein laufendes Partnerprogramm."
-                    : "Für diese Produkte gibt es allerdings noch kein laufendes Partnerprogramm."}{" "}
-                  Sobald es startet, kommt es als Anlage zu deinem bestehenden
-                  Vertrag dazu.
-                </p>
-              </div>
-            )}
           </div>
         </section>
 
