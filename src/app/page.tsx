@@ -163,12 +163,13 @@ export default function HomePage() {
             </div>
 
             {beispiel && (
-              <article aria-labelledby="empfehlung" className="ss-rise border-t-4 border-brand bg-brand-soft p-5 sm:p-8">
+              <article aria-labelledby="empfehlung" className="ss-rise overflow-hidden rounded-2xl bg-brand-soft px-5 pt-5 sm:grid sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-x-6 sm:px-8 sm:pt-8">
+                <div className="pb-6 sm:pb-8">
                 <div className="flex items-center gap-3">
                   <Image src="/images/icons/belegify.png" alt="" width={44} height={44} priority />
                   <p className="text-sm font-semibold text-brand">Ein Beispiel mit {beispiel.name}</p>
                 </div>
-                <h2 id="empfehlung" className="mt-5 text-pretty text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+                <h2 id="empfehlung" className="mt-5 text-pretty text-2xl font-bold leading-tight tracking-tight">
                   Auf dem Bewirtungsbeleg fehlt der Anlass.
                 </h2>
                 <p className="mt-3 leading-relaxed text-text-secondary">
@@ -186,6 +187,18 @@ export default function HomePage() {
                       <path d="M7 17 17 7M7 7h10v10" />
                     </svg>
                   </a>
+                </div>
+                </div>
+                <div className="relative mx-auto h-[27rem] w-60 self-end overflow-hidden rounded-t-[1.75rem] border-x-[6px] border-t-[6px] border-text-primary bg-white sm:h-[25rem] sm:w-56">
+                  <Image
+                    src="/images/ansichten/belegify-bewirtung.webp"
+                    alt="Bewirtungsbeleg in Belegify mit Beispieldaten: Bewirtungsort, Betrag, Trinkgeld, Anlass und Teilnehmer"
+                    width={640}
+                    height={1256}
+                    priority
+                    sizes="240px"
+                    className="w-full"
+                  />
                 </div>
               </article>
             )}
@@ -257,9 +270,9 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Bild fuehrt die Karte: der Partner sieht sofort, was sein
-                Kunde zu sehen bekommt. Alle Aufnahmen im gleichen Viewport und
-                Seitenverhaeltnis, damit sie als Serie wirken. */}
+            {/* Bild fuehrt die Karte: der Partner sieht sofort, was sein Kunde
+                zu sehen bekommt. Echte Ansichten mit Beispieldaten auf der
+                Markenflaeche, alle 960x600, damit sie als Serie wirken. */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {imProgramm.map((p, i) => (
                 <a
@@ -273,8 +286,8 @@ export default function HomePage() {
                 >
                   <div className="relative aspect-[16/10] border-b border-border bg-surface">
                     <Image
-                      src={`/images/produkte/${p.slug}.webp`}
-                      alt={`Startseite von ${p.domain}`}
+                      src={`/images/ansichten/${p.slug}.webp`}
+                      alt={`Ansicht von ${p.name}`}
                       fill
                       sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
                       className="object-cover object-top"

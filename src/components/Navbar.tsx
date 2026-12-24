@@ -27,9 +27,9 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-border bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/logo.png" alt="Smart Signals" width={600} height={319} priority className="h-8 w-auto" />
+          <Image src="/logo-kopf.png" alt="Smart Signals" width={530} height={208} priority sizes="130px" className="h-11 w-auto sm:h-12" />
         </Link>
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) =>

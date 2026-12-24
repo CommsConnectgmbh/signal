@@ -54,13 +54,13 @@ export const produkte: Produkt[] = [
     name: "Belegify",
     kategorie: "Buchhaltung",
     segment: "betrieb",
-    claim: "Bewirtungsbelege prüfsicher, alle Belege erledigt.",
+    claim: "Belege erfassen und Angaben prüfen.",
     beschreibung:
-      "Der Bewirtungsbeleg ist der Beleg, der bei einer Prüfung am ehesten aberkannt wird, weil Anlass und Teilnehmer fehlen. Belegify fragt beides ab, nimmt Trinkgeld und den 70/30-Split mit und erzeugt ein prüfsicheres PDF. Alle anderen Belege aus Foto, Sprachnachricht, Messenger oder E-Mail erledigt es gleich mit.",
+      "Belegify erfasst Kassenbons, Rechnungen und Bewirtungsbelege per Foto, Sprachnachricht, Messenger oder E-Mail. Die App liest die Belegdaten aus und ermöglicht es, sie zu prüfen und zu korrigieren. Bei Bewirtungen fragt sie Anlass und Teilnehmer ab und erfasst das Trinkgeld.",
     zielgruppe: "Selbstständige, kleine Betriebe, Steuerkanzleien",
     punkte: [
       "Bewirtungsbeleg mit Anlass, Teilnehmern und Trinkgeld",
-      "70/30-Split und prüfsicheres PDF mit Korrekturhistorie",
+      "Aufteilung 70/30 und PDF mit Korrekturhistorie",
       "DATEV-fertig für sevDesk, Lexware und DATEV",
     ],
     url: "https://belegify.app",
@@ -203,6 +203,22 @@ export const produkte: Produkt[] = [
 export const produkteBetrieb = produkte.filter((p) => p.segment === "betrieb");
 export const produktePrivat = produkte.filter((p) => p.segment === "privat");
 export const produkteFeatured = produkte.filter((p) => p.featured);
+
+const ZAHLWORTE = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+
+/**
+ * Anzahl aller Produkte als Wort für Fließtext und Metadaten. Einzige Quelle
+ * für die Produktzahl: nie von Hand schreiben, sonst nennen zwei Seiten
+ * verschiedene Zahlen.
+ */
+export const produktzahlWort = ZAHLWORTE[produkte.length] ?? String(produkte.length);
+export const produktzahlWortGross = produktzahlWort[0].toUpperCase() + produktzahlWort.slice(1);
+
+/** Alle Produktnamen als Aufzählung, z. B. "A, B und C". */
+export const produktnamen = produkte
+  .map((p) => p.name)
+  .join(", ")
+  .replace(/, ([^,]*)$/, " und $1");
 
 /** Optionen für die Produktauswahl im Kontaktformular. */
 export const kontaktProduktOptionen = [

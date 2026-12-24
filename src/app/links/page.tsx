@@ -15,14 +15,14 @@
 
 import type { Metadata } from "next";
 import Image from "next/image";
-import { produkte } from "@/lib/produkte";
+import { produkte, produktnamen } from "@/lib/produkte";
 import { produktPing, tuerHref } from "@/lib/tuer";
 import { CookieSettingsLink } from "@/components/CookieSettingsLink";
 
 export const metadata: Metadata = {
   title: "Smart Signals: alle Produkte auf einen Blick",
   description:
-    "Belegify, Obacht, Obacht Talents, Conduit, Tagesteller, Simvi, Swing & Savor und DealBuddy. Produktmarke der Comms Connect GmbH aus München.",
+    `${produktnamen}. Produktmarke der Comms Connect GmbH aus München.`,
   alternates: { canonical: "https://smart-signals.de/links" },
   robots: { index: false, follow: true },
 };

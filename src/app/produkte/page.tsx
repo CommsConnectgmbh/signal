@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { TuerLink } from "@/components/TuerLink";
 import { produktPing } from "@/lib/tuer";
@@ -5,12 +6,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FadeInSection from "@/components/FadeInSection";
 import FAQSection from "@/components/FAQSection";
-import { produkte, produkteBetrieb, produktePrivat } from "@/lib/produkte";
+import { produkte, produkteBetrieb, produktePrivat, produktnamen, produktzahlWortGross } from "@/lib/produkte";
 
 export const metadata = {
   title: "Produkte",
   description:
-    "Alle Produkte von Smart Signals im Überblick: Belegify, Obacht, Obacht Talents, Conduit, Simvi, Swing & Savor und DealBuddy.",
+    `Alle Produkte von Smart Signals im Überblick: ${produktnamen}.`,
   alternates: { canonical: "https://smart-signals.de/produkte" },
 };
 
@@ -39,7 +40,7 @@ export default function ProduktePage() {
               Alles, was wir gebaut haben
             </h1>
             <p className="mt-5 text-lg text-text-secondary leading-relaxed max-w-2xl">
-              Sieben Produkte, jedes mit eigener Seite, eigenem Vertrag und
+              {produktzahlWortGross} Produkte, jedes mit eigener Seite, eigenem Vertrag und
               eigenem Preis. Die Preise stehen auf der jeweiligen Produktseite,
               damit sie dort aktuell bleiben.
             </p>
@@ -102,6 +103,14 @@ export default function ProduktePage() {
                         </a>
                       </div>
                       <div className="md:w-1/2">
+                        <Image
+                          src={`/images/ansichten/${p.slug}.webp`}
+                          alt={`Ansicht von ${p.name}`}
+                          width={960}
+                          height={600}
+                          sizes="(min-width: 1024px) 456px, (min-width: 768px) 45vw, 100vw"
+                          className="mb-6 w-full rounded-xl border border-border"
+                        />
                         <ul className="space-y-2">
                           {p.punkte.map((punkt) => (
                             <li key={punkt} className="flex items-start gap-2 text-sm text-text-secondary">
@@ -161,8 +170,17 @@ export default function ProduktePage() {
                   ping={produktPing(p.slug)}
                   target="_blank"
                   rel="noopener"
-                  className="rounded-2xl border border-border bg-white p-6 hover:shadow-md transition-shadow"
+                  className="overflow-hidden rounded-2xl border border-border bg-white hover:shadow-md transition-shadow"
                 >
+                  <Image
+                    src={`/images/ansichten/${p.slug}.webp`}
+                    alt={`Ansicht von ${p.name}`}
+                    width={960}
+                    height={600}
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="w-full border-b border-border"
+                  />
+                  <div className="p-6">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-xs font-semibold uppercase tracking-widest text-brand">
                       {p.kategorie}
@@ -179,6 +197,7 @@ export default function ProduktePage() {
                     {p.domain}
                     <Pfeil />
                   </span>
+                  </div>
                 </a>
               ))}
             </div>
