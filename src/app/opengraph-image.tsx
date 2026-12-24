@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
-import { produkte, produkteBetrieb } from "@/lib/produkte";
+import { produkte, produkteBetrieb, produktzahlWort } from "@/lib/produkte";
 
 export const runtime = "edge";
 export const alt =
-  "Smart Signals Partnerprogramm: sieben eigene Software-Produkte, ein Rahmenvertrag";
+  `Smart Signals Partnerprogramm: ${produktzahlWort} eigene Software-Produkte, ein Rahmenvertrag`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,8 +15,7 @@ const MUTED = "#475569";
 const BORDER = "#E2E8F0";
 
 export default async function OG() {
-  const live = produkte.filter((p) => p.status === "live").length;
-  const betrieb = produkteBetrieb.map((p) => p.name).join("  ·  ");
+    const betrieb = produkteBetrieb.map((p) => p.name).join("  ·  ");
 
   return new ImageResponse(
     (
@@ -76,7 +75,7 @@ export default async function OG() {
             }}
           >
             <div style={{ width: 10, height: 10, borderRadius: 5, background: "#16A34A" }} />
-            {live} Produkte im Sortiment
+            {produkte.length} Produkte im Sortiment
           </div>
         </div>
 

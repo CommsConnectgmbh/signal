@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Smart Signals",
   },
   description:
-    "Partnerprogramm für Freelancer und Berater: sieben eigene Software-Produkte, ein Rahmenvertrag. Du empfiehlst, wir schließen ab, rechnen ab und machen den Support. Kein Invest, keine Abnahmepflicht.",
+    "Empfiehl als Partner von Smart Signals passende Software an Betriebe und Kanzleien. Wir übernehmen Vertrag, Abrechnung und Support.",
   keywords: [
     "Software als Vertriebspartner verkaufen",
     "SaaS Vertriebspartner werden",
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     siteName: "Smart Signals",
     title: "Smart Signals: Software empfehlen statt selbst bauen",
     description:
-      "Sieben eigene Software-Produkte, ein Rahmenvertrag. Du empfiehlst, wir schließen ab und rechnen ab.",
+      "Du empfiehlst passende Software aus unserem Sortiment. Wir übernehmen Vertrag, Abrechnung und Support.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Smart Signals: Software empfehlen statt selbst bauen",
     description:
-      "Sieben eigene Software-Produkte, ein Rahmenvertrag. Du empfiehlst, wir schließen ab und rechnen ab.",
+      "Du empfiehlst passende Software aus unserem Sortiment. Wir übernehmen Vertrag, Abrechnung und Support.",
   },
   robots: {
     index: true,

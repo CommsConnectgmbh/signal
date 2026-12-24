@@ -9,6 +9,8 @@
 // Reines TS ohne Next-Imports, damit `scripts/mailvorschau.ts` dieselben
 // Templates rendern kann wie die Route.
 
+import { produktzahlWort } from "./produkte";
+
 /** Farben aus globals.css, damit die Mail wie die Seite aussieht. */
 const BLAU = "#186088";
 const GRUEN = "#36813D";
@@ -80,7 +82,7 @@ export function bestaetigungsmail(art: "partner" | "kontakt"): Bestaetigung {
       <h1 style="font-size:27px;line-height:1.2;margin:12px 0 0;font-weight:700;">Deine Anmeldung ist da.</h1>
       <p style="font-size:15px;line-height:1.65;color:${GRAU};margin:16px 0 0;">
         ${gruss}<br><br>
-        danke, dass du unsere Software empfehlen willst. Wir bauen acht Apps und
+        danke, dass du unsere Software empfehlen willst. Wir bauen ${produktzahlWort} Apps und
         schreiben jede Zeile davon selbst. Damit du weißt, worauf du dich
         einlässt, steht hier der ganze Ablauf, bevor du irgendetwas
         unterschreibst.
@@ -98,7 +100,7 @@ export function bestaetigungsmail(art: "partner" | "kontakt"): Bestaetigung {
         ${schritt(
           2,
           "Du bekommst den Rahmenvertrag",
-          "Einmal unterschreiben, er gilt für das ganze Portfolio. Dazu kommt je Produkt eine Anlage mit den Konditionen. Du entscheidest, welche Produkte du empfehlen willst, und nur die werden Vertragsbestandteil."
+          "Einmal unterschreiben, er gilt für alle Produkte mit Partnerprogramm. Die Konditionen stehen in den Anlagen. Du entscheidest, welche Produkte du empfehlen willst."
         )}
         ${schritt(
           3,
@@ -131,12 +133,12 @@ export function bestaetigungsmail(art: "partner" | "kontakt"): Bestaetigung {
     const text = [
       "Hallo,",
       "",
-      "danke, dass du unsere Software empfehlen willst. Wir bauen acht Apps und schreiben jede Zeile davon selbst.",
+      `danke, dass du unsere Software empfehlen willst. Wir bauen ${produktzahlWort} Apps und schreiben jede Zeile davon selbst.`,
       "Damit du weisst, worauf du dich einlaesst, steht hier der ganze Ablauf, bevor du irgendetwas unterschreibst.",
       "",
       "SO GEHT ES WEITER",
       "1. Wir schauen uns deine Anmeldung an. Innerhalb von zwei Werktagen bekommst du eine persoenliche Antwort, kein Automatismus.",
-      "2. Du bekommst den Rahmenvertrag. Einmal unterschreiben, er gilt fuer das ganze Portfolio. Dazu je Produkt eine Anlage mit den Konditionen. Du entscheidest, welche Produkte du empfehlen willst.",
+      "2. Du bekommst den Rahmenvertrag. Einmal unterschreiben, er gilt fuer alle Produkte mit Partnerprogramm. Die Konditionen stehen in den Anlagen. Du entscheidest, welche Produkte du empfehlen willst.",
       "3. Du bekommst deine Empfehlungslinks. Je Produkt einen eigenen Link, die Zuordnung siehst du jederzeit im Partnerbereich.",
       "4. Provision, sobald dein Kunde zahlt. Der Anspruch entsteht, wenn ein empfohlener Kunde einen kostenpflichtigen Vertrag abgeschlossen und bezahlt hat. Testphasen und Freimonate zaehlen nicht. Abgerechnet wird monatlich.",
       "",

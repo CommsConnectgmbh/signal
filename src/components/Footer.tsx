@@ -9,10 +9,10 @@ export default function Footer() {
   return (
     <footer className="bg-surface border-t border-border py-12 px-6">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-12 md:flex-row md:items-start">
-          <div className="shrink-0">
+        <div className="grid gap-10 md:grid-cols-3 lg:flex lg:items-start lg:gap-12">
+          <div className="md:col-span-3 lg:shrink-0">
             <Link href="/" className="inline-block">
-              <Image src="/logo.png" alt="Smart Signals" width={600} height={319} className="h-10 w-auto" />
+              <Image src="/logo-kopf.png" alt="Smart Signals" width={530} height={208} sizes="130px" className="h-12 w-auto" />
             </Link>
             <p className="mt-4 max-w-xs text-sm text-text-muted leading-relaxed">
               Smart Signals ist die Produktmarke der Comms Connect GmbH.
