@@ -191,7 +191,7 @@ export default function HomePage() {
                 </div>
                 <div className="relative mx-auto h-[27rem] w-60 self-end overflow-hidden rounded-t-[1.75rem] border-x-[6px] border-t-[6px] border-text-primary bg-white sm:h-[25rem] sm:w-56">
                   <Image
-                    src="/images/ansichten/belegify-bewirtung.webp"
+                    src="/images/ansichten/belegify-bewirtungsbeleg.webp"
                     alt="Bewirtungsbeleg in Belegify mit Beispieldaten: Bewirtungsort, Betrag, Trinkgeld, Anlass und Teilnehmer"
                     width={640}
                     height={1256}
